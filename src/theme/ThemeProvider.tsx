@@ -38,6 +38,16 @@ export const theme = createTheme({
             styleOverrides: {
                 root: { height: 10, borderRadius: 5 }
             }
-        }
+        },
+        MuiRating: {
+            styleOverrides: {
+                iconFilled: {
+                    color: "#ff6d75",
+                },
+                iconHover: {
+                    color: "#3dff43",
+                },
+            },
+        },
     },
 });

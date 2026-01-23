@@ -5,7 +5,8 @@ import { CustomCheckbox as CustomCheckboxBase } from "./checkbox/CustomCheckbox"
 import { CustomRadioGroup as CustomRadioGroupBase } from "./radio/CustomRadioGroup";
 import { CustomRating as CustomRatingBase } from "./rating/CustomRating";
 import { CustomSelect as CustomSelectBase } from "./select/CustomSelect";
-import { CustomSwitch as CustomSwitchBase } from "./switch/CustomSwitch";
+import { CustomSwitch as CustomSwitchBase } from "./switch/CustomSwitch"; 
+import { CustomCircularProgress as CustomCIrcularProgressBase, CustomLinearProgress as CustomLinearProgressBase } from "./progress/Progress";
 import { withTheme } from "../theme/withTheme";
 
 // Wrap components with theme
@@ -21,6 +22,8 @@ export const CustomRadioGroup = withTheme(CustomRadioGroupBase);
 export const CustomRating = withTheme(CustomRatingBase);
 export const CustomSelect = withTheme(CustomSelectBase);
 export const CustomSwitch = withTheme(CustomSwitchBase);
+export const CustomCircularProgress = withTheme(CustomCIrcularProgressBase);
+export const CustomLinearProgress = withTheme(CustomLinearProgressBase);
 
 // Export types
 export type { CustomButtonProps } from "./button/CustomButton";
@@ -31,6 +34,7 @@ export type { CustomRadioGroupProps, RadioOption } from "./radio/CustomRadioGrou
 export type { CustomRatingProps } from "./rating/CustomRating";
 export type { CustomSelectProps, SelectOption } from "./select/CustomSelect";
 export type { CustomSwitchProps } from "./switch/CustomSwitch";
+export type { CustomCircularProgressProps, CustomLinearProgressProps } from "./progress/Progress";
 
 // Export theme utilities
 export { theme } from "../theme/ThemeProvider";

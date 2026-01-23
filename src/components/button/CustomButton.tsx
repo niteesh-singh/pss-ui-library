@@ -49,5 +49,5 @@ export const DangerButton: React.FC<CustomButtonProps> = (props) => (
 );
 
 export const NativeButton: React.FC<CustomButtonProps> = (props) => (
-<Button variant='outlined'>{props.children}</Button>
+<Button variant={props.variant} >{props.children}</Button>
 );

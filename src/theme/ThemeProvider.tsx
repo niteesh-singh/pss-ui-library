@@ -9,18 +9,14 @@ export const theme = createTheme({
       main: "#d32f2f",
     },
   },
+  typography:{
+    fontFamily: "'Roboto', cursive, sans-serif",
+  },
   components: {
     MuiSelect: {
       styleOverrides: {
         root: {
           borderRadius: 8,
-        },
-      },
-    },
-    MuiMenuItem: {
-      styleOverrides: {
-        root: {
-          fontSize: "14px",
         },
       },
     },

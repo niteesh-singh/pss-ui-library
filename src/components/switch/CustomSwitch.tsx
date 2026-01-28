@@ -14,3 +14,5 @@ export const CustomSwitch: React.FC<CustomSwitchProps> = ({
   }
   return <Switch {...props} />;
 };
+
+CustomSwitch.displayName = 'CustomSwitch';

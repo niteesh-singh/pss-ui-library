@@ -13,6 +13,10 @@ export const CustomCircularProgress: React.FC<CustomCircularProgressProps> = (pr
   return <CircularProgress {...props} />;
 };
 
+CustomCircularProgress.displayName = 'CustomCircularProgress';
+
 export const CustomLinearProgress: React.FC<CustomLinearProgressProps> = (props) => {
     return <LinearProgress {...props} />;
 };
+
+CustomLinearProgress.displayName = 'CustomLinearProgress';

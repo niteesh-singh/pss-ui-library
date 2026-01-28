@@ -30,3 +30,5 @@ export const CustomStepper: React.FC<CustomStepperProps> = ({
     </Stepper>
   );
 };
+
+CustomStepper.displayName = 'CustomStepper';

@@ -8,3 +8,5 @@ export interface CustomRatingProps extends RatingProps {
 export const CustomRating: React.FC<CustomRatingProps> = (props) => {
   return <Rating {...props} />;
 };
+
+CustomRating.displayName = 'CustomRating';

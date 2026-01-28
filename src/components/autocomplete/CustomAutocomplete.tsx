@@ -34,3 +34,5 @@ export const CustomAutocomplete = <T,>({
     />
   );
 };
+
+CustomAutocomplete.displayName = 'CustomAutocomplete';

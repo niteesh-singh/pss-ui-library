@@ -14,3 +14,5 @@ export const CustomCheckbox: React.FC<CustomCheckboxProps> = ({
   }
   return <Checkbox {...props} />;
 };
+
+CustomCheckbox.displayName = 'CustomCheckbox';

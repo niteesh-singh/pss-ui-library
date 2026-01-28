@@ -49,5 +49,23 @@ export const theme = createTheme({
                 },
             },
         },
+        MuiToolbar: {
+            styleOverrides: {
+                root: {
+                    '& .MuiBox-root': {
+                        justifyContent: 'space-between',
+                    }
+                }
+            }
+        },
+        MuiTableBody:{
+            styleOverrides:{
+                root:{
+                    '& .MuiTableRow-root:nth-of-type(odd)': {
+                        backgroundColor: '#f5f5f5',
+                    }
+                }
+            }
+        }
     },
 });

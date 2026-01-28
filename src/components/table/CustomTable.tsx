@@ -574,3 +574,5 @@ export const CustomTable = <T extends Record<string, any>>(props: CustomTablePro
     </Box>
   );
 };
+
+CustomTable.displayName = 'CustomTable';

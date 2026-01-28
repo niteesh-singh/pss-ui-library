@@ -10,3 +10,5 @@ export const CustomTextBox: React.FC<TextFieldProps> = (props) => {
     );
 }
 
+CustomTextBox.displayName = 'CustomTextBox';
+

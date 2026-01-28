@@ -53,3 +53,5 @@ export const CustomRadioGroup: React.FC<CustomRadioGroupProps> = ({
     </FormControl>
   );
 };
+
+CustomRadioGroup.displayName = 'CustomRadioGroup';

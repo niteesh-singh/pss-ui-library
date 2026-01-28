@@ -46,3 +46,5 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
     </FormControl>
   );
 };
+
+CustomSelect.displayName = 'CustomSelect';

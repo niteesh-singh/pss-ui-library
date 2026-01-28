@@ -35,6 +35,8 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
   );
 };
 
+CustomButton.displayName = 'CustomButton';
+
 // Create variant components
 export const PrimaryButton: React.FC<CustomButtonProps> = (props) => (
   <CustomButton variant="contained" color="primary" {...props} />
@@ -47,7 +49,11 @@ export const SecondaryButton: React.FC<CustomButtonProps> = (props) => (
 export const DangerButton: React.FC<CustomButtonProps> = (props) => (
   <CustomButton variant="contained" color="error" {...props} />
 );
-
 export const NativeButton: React.FC<CustomButtonProps> = (props) => (
-<Button variant={props.variant} >{props.children}</Button>
+<Button {...props}>{props.children}</Button>
 );
+
+PrimaryButton.displayName = 'PrimaryButton';
+SecondaryButton.displayName = 'SecondaryButton';
+DangerButton.displayName = 'DangerButton';
+NativeButton.displayName = 'NativeButton';

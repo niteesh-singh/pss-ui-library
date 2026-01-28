@@ -20,9 +20,285 @@ export const RightArrow = () => <svg
 
 <div className="sb-container">
   <div className='sb-section-title'>
-    # Configure your project
+    # PSS UI Library
 
-    Because Storybook works separately from your app, you'll need to configure it for your specific stack and setup. Below, explore guides for configuring Storybook with popular frameworks and tools. If you get stuck, learn how you can ask for help from our community.
+    A custom Material UI component library with pre-styled components ready to use in your React applications.
+  </div>
+
+  <div className='sb-section'>
+    <div className='sb-section-item'>
+      <h3 className='sb-section-item-heading'>Installation</h3>
+      <p className='sb-section-item-paragraph'>
+        Install the library using npm or yarn:
+      </p>
+      <pre style={{background: '#f5f5f5', padding: '12px', borderRadius: '4px', overflow: 'auto'}}>
+        <code>npm install pss-ui-library</code>
+      </pre>
+      <p className='sb-section-item-paragraph' style={{marginTop: '8px'}}>
+        Or with yarn:
+      </p>
+      <pre style={{background: '#f5f5f5', padding: '12px', borderRadius: '4px', overflow: 'auto'}}>
+        <code>yarn add pss-ui-library</code>
+      </pre>
+      <p className='sb-section-item-paragraph' style={{marginTop: '16px'}}>
+        <strong>For local development:</strong> Link the library locally from your workspace:
+      </p>
+      <pre style={{background: '#f5f5f5', padding: '12px', borderRadius: '4px', overflow: 'auto'}}>
+        <code>{`# In the pss-ui-library directory
+npm run build
+npm link
+
+# In your consumer app
+npm link pss-ui-library`}</code>
+      </pre>
+    </div>
+  </div>
+  <div className='sb-section'>
+    <div className='sb-section-item'>
+      <h3 className='sb-section-item-heading'>Basic Usage</h3>
+      <p className='sb-section-item-paragraph'>
+        Import and use components directly in your application - no wrapper needed:
+      </p>
+      <pre style={{background: '#f5f5f5', padding: '12px', borderRadius: '4px', overflow: 'auto'}}>
+        <code>{`import { CustomButton, PrimaryButton } from 'pss-ui-library';
+
+function App() {
+  return (
+    <div>
+      <CustomButton variant="contained">
+        Click Me
+      </CustomButton>
+      
+      <PrimaryButton onClick={() => console.log('clicked')}>
+        Submit
+      </PrimaryButton>
+    </div>
+  );
+}`}</code>
+      </pre>
+    </div>
+  </div>
+
+  <div className='sb-section'>
+    <div className='sb-section-item'>
+      <h3 className='sb-section-item-heading'>Component Examples</h3>
+      <p className='sb-section-item-paragraph'>
+        Import and use individual components in your Vite/React application:
+      </p>
+      <pre style={{background: '#f5f5f5', padding: '12px', borderRadius: '4px', overflow: 'auto', fontSize: '13px'}}>
+        <code>{`import { useState } from 'react';
+import {
+  CustomButton,
+  PrimaryButton,
+  SecondaryButton,
+  CustomSelect,
+  CustomTextBox,
+  CustomSwitch,
+  CustomRating,
+  CustomStepper,
+  CustomRadioGroup,
+  CustomLinearProgress,
+  CustomCircularProgress
+} from 'pss-ui-library';
+
+function App() {
+  const [age, setAge] = useState('');
+  const [progress, setProgress] = useState(50);
+  
+  const selectOptions = [
+    { value: 1, label: "Option 1" },
+    { value: 2, label: "Option 2" },
+    { value: 3, label: "Option 3" }
+  ];
+
+  return (
+    <div>
+      {/* Buttons */}
+      <PrimaryButton 
+        loading={false} 
+        onClick={() => console.log('clicked')}
+      >
+        Submit
+      </PrimaryButton>
+      
+      <SecondaryButton variant="contained">
+        Cancel
+      </SecondaryButton>
+
+      {/* Select Dropdown */}
+      <CustomSelect 
+        value={age}
+        options={selectOptions}
+        onChange={(e) => setAge(e.target.value)}
+        helperText="Please select an option"
+        size="small"
+      />
+
+      {/* Text Input */}
+      <CustomTextBox
+        label="Email"
+        variant="outlined"
+        helperText="Enter your email"
+        error={false}
+        size="small"
+      />
+
+      {/* Stepper */}
+      <CustomStepper 
+        steps={[
+          {label: 'Step 1'}, 
+          {label: 'Step 2'}, 
+          {label: 'Step 3'}
+        ]} 
+        activeStep={1} 
+      />
+
+      {/* Rating */}
+      <CustomRating 
+        defaultValue={2.5} 
+        precision={0.5} 
+      />
+
+      {/* Switch */}
+      <CustomSwitch 
+        label="Enable notifications" 
+        size="small"
+        color="secondary"
+      />
+
+      {/* Radio Group */}
+      <CustomRadioGroup
+        name="status"
+        options={[
+          { label: 'Active', value: 'active' },
+          { label: 'Inactive', value: 'inactive' }
+        ]}
+        value="active"
+        onChange={(value) => console.log(value)}
+      />
+
+      {/* Progress Bars */}
+      <CustomLinearProgress 
+        value={progress} 
+        color="secondary" 
+        variant="determinate"
+      />
+      
+      <CustomCircularProgress 
+        value={progress} 
+        color="primary"
+        size={30}
+      />
+    </div>
+  );
+}`}</code>
+      </pre>
+    </div>
+  </div>
+
+  <div className='sb-section'>
+    <div className='sb-section-item'>
+      <h3 className='sb-section-item-heading'>Table Component</h3>
+      <p className='sb-section-item-paragraph'>
+        Use the CustomTable for data display with sorting, searching, and pagination:
+      </p>
+      <pre style={{background: '#f5f5f5', padding: '12px', borderRadius: '4px', overflow: 'auto', fontSize: '13px'}}>
+        <code>{`import { CustomTable, type ColumnDef } from 'pss-ui-library';
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  age: number;
+  status: 'active' | 'inactive';
+}
+
+const data: User[] = [
+  { id: 1, name: 'John Doe', email: 'john@example.com', age: 30, status: 'active' },
+  { id: 2, name: 'Jane Smith', email: 'jane@example.com', age: 25, status: 'active' },
+];
+
+const columns: ColumnDef[] = [
+  { id: 'id', label: 'ID', numeric: true, width: 80 },
+  { id: 'name', label: 'Name', sortable: true },
+  { id: 'email', label: 'Email', sortable: true },
+  { id: 'age', label: 'Age', numeric: true, sortable: true, width: 100 },
+  {
+    id: 'status',
+    label: 'Status',
+    sortable: true,
+    render: (value) => (
+      <span style={{ 
+        color: value === 'active' ? 'green' : 'orange' 
+      }}>
+        {value}
+      </span>
+    )
+  },
+];
+
+function UsersTable() {
+  return (
+    <CustomTable
+      data={data}
+      columns={columns}
+      title="Users"
+      enableSearch
+      enablePagination
+      enableSorting
+      enableSelection
+      defaultRowsPerPage={10}
+    />
+  );
+}`}</code>
+      </pre>
+    </div>
+  </div>
+
+  <div className='sb-section'>
+    <div className='sb-section-item'>
+      <h3 className='sb-section-item-heading'>Custom Styling</h3>
+      <p className='sb-section-item-paragraph'>
+        Components come pre-styled but can be customized using MUI's sx prop and standard props:
+      </p>
+      <pre style={{background: '#f5f5f5', padding: '12px', borderRadius: '4px', overflow: 'auto'}}>
+        <code>{`import { CustomButton, CustomSelect } from 'pss-ui-library';
+
+function App() {
+  return (
+    <div>
+      {/* Use sx prop for inline styles */}
+      <CustomSelect 
+        sx={{ width: 120 }} 
+        options={options}
+        helperText="Select an option"
+        error={false}
+      />
+      
+      {/* Use standard MUI props */}
+      <CustomButton 
+        fullWidth 
+        variant="outlined"
+        color="primary"
+      >
+        Full Width Button
+      </CustomButton>
+      
+      {/* Size variants */}
+      <CustomButton size="small" variant="contained">
+        Small Button
+      </CustomButton>
+    </div>
+  );
+}`}</code>
+      </pre>
+    </div>
+  </div>
+
+  <div className='sb-section-title' style={{marginTop: '48px'}}>
+    ## Available Components
+
+    Explore the component stories in the sidebar to see all available components, their props, and interactive examples.
   </div>
 </div>
 

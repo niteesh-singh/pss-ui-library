@@ -2,11 +2,37 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { CustomCircularProgress } from '../components/progress/Progress';
 import { Box, Typography, Stack } from '@mui/material';
 
+/**
+ * CustomCircularProgress displays loading or progress state in a circular format.
+ * Perfect for indicating ongoing processes, file uploads, or loading states.
+ * 
+ * ## Features
+ * - Variants: determinate (with percentage), indeterminate (spinning)
+ * - Multiple color options
+ * - Customizable size and thickness
+ * - Accessible with ARIA labels
+ * 
+ * ## Usage
+ * ```tsx
+ * import { CustomCircularProgress } from 'pss-ui-library';
+ * 
+ * // Indeterminate (loading)
+ * <CustomCircularProgress color="primary" />
+ * 
+ * // Determinate (progress)
+ * <CustomCircularProgress variant="determinate" value={75} />
+ * ```
+ */
 const meta = {
   title: 'Components/Progress/CircularProgress',
   component: CustomCircularProgress,
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component: 'A circular progress indicator for showing loading states or progress percentages. Supports both determinate and indeterminate modes.',
+      },
+    },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -47,11 +73,25 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {},
+  parameters: {
+    docs: {
+      description: {
+        story: 'Default indeterminate circular progress indicator with primary color.',
+      },
+    },
+  },
 };
 
 export const Primary: Story = {
   args: {
     color: 'primary',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Circular progress with primary theme color. Best for main loading indicators.',
+      },
+    },
   },
 };
 
@@ -59,17 +99,38 @@ export const Secondary: Story = {
   args: {
     color: 'secondary',
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Circular progress with secondary color for alternative loading states.',
+      },
+    },
+  },
 };
 
 export const Success: Story = {
   args: {
     color: 'success',
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Success-colored progress indicator. Use for successful operations in progress.',
+      },
+    },
+  },
 };
 
 export const Error: Story = {
   args: {
     color: 'error',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Error-colored progress indicator for operations that need attention.',
+      },
+    },
   },
 };
 

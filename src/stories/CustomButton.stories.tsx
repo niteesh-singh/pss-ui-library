@@ -1,15 +1,41 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { CustomButton, PrimaryButton, SecondaryButton, DangerButton } from '../components/button/CustomButton';
 
-// More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
+/**
+ * CustomButton is a pre-styled button component built on top of Material-UI's Button.
+ * It provides a consistent design with custom styling including rounded corners, hover effects,
+ * and support for loading states.
+ * 
+ * ## Features
+ * - Multiple variants: contained, outlined, text
+ * - Color options: primary, secondary, success, error, info, warning
+ * - Size options: small, medium, large
+ * - Loading state support
+ * - Fully accessible and responsive
+ * 
+ * ## Usage
+ * ```tsx
+ * import { CustomButton, PrimaryButton } from 'pss-ui-library';
+ * 
+ * <CustomButton variant="contained" color="primary" onClick={handleClick}>
+ *   Click Me
+ * </CustomButton>
+ * 
+ * // Or use pre-configured variants
+ * <PrimaryButton onClick={handleSubmit}>Submit</PrimaryButton>
+ * ```
+ */
 const meta = {
   title: 'Components/CustomButton',
   component: CustomButton,
   parameters: {
-    // Optional parameter to center the component in the Canvas. More info: https://storybook.js.org/docs/configure/story-layout
     layout: 'centered',
+    docs: {
+      description: {
+        component: 'A customizable button component with pre-styled variants and loading state support. Built on Material-UI Button with enhanced styling for consistent branding.',
+      },
+    },
   },
-  // This component will have an automatically generated Autodocs entry: https://storybook.js.org/docs/writing-docs/autodocs
   tags: ['autodocs'],
   // More on argTypes: https://storybook.js.org/docs/api/argtypes
   argTypes: {
@@ -39,11 +65,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
 export const Default: Story = {
   args: {
     children: 'Default Button',
     variant: 'contained',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'The default button with contained variant and no specific color.',
+      },
+    },
   },
 };
 
@@ -53,6 +85,13 @@ export const Primary: Story = {
     variant: 'contained',
     color: 'primary',
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Primary button for main actions. Uses the primary theme color with contained variant.',
+      },
+    },
+  },
 };
 
 export const Secondary: Story = {
@@ -61,6 +100,13 @@ export const Secondary: Story = {
     variant: 'outlined',
     color: 'secondary',
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Secondary button for alternative actions. Uses outlined variant with secondary color.',
+      },
+    },
+  },
 };
 
 export const Error: Story = {
@@ -68,6 +114,13 @@ export const Error: Story = {
     children: 'Error Button',
     variant: 'contained',
     color: 'error',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Error/danger button for destructive actions like delete or cancel. Uses error color.',
+      },
+    },
   },
 };
 
@@ -121,6 +174,13 @@ export const Loading: Story = {
     variant: 'contained',
     color: 'primary',
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Button in loading state. Shows "Loading..." text and is automatically disabled. Useful for async operations like form submissions or API calls.',
+      },
+    },
+  },
 };
 
 export const Disabled: Story = {
@@ -130,16 +190,44 @@ export const Disabled: Story = {
     variant: 'contained',
     color: 'primary',
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Disabled button that cannot be clicked. Use when an action is temporarily unavailable.',
+      },
+    },
+  },
 };
 
 export const WithPrimaryComponent: Story = {
   render: () => <PrimaryButton>Primary Component</PrimaryButton>,
+  parameters: {
+    docs: {
+      description: {
+        story: 'Pre-configured PrimaryButton component with contained variant and primary color applied by default.',
+      },
+    },
+  },
 };
 
 export const WithSecondaryComponent: Story = {
   render: () => <SecondaryButton>Secondary Component</SecondaryButton>,
+  parameters: {
+    docs: {
+      description: {
+        story: 'Pre-configured SecondaryButton component with outlined variant and secondary color applied by default.',
+      },
+    },
+  },
 };
 
 export const WithDangerComponent: Story = {
   render: () => <DangerButton>Danger Component</DangerButton>,
+  parameters: {
+    docs: {
+      description: {
+        story: 'Pre-configured DangerButton component with contained variant and error color applied by default. Use for destructive actions.',
+      },
+    },
+  },
 };

@@ -3,11 +3,45 @@ import { CustomSelect } from '../components/select/CustomSelect';
 import { useState } from 'react';
 import { Box } from '@mui/material';
 
+/**
+ * CustomSelect is a dropdown selection component with extensive customization options.
+ * Perfect for forms, filters, and user selections from predefined options.
+ * 
+ * ## Features
+ * - Single and multiple selection modes
+ * - Variants: outlined, filled, standard
+ * - Size options: small, medium
+ * - Disabled options support
+ * - Error states with helper text
+ * - Full keyboard navigation
+ * 
+ * ## Usage
+ * ```tsx
+ * import { CustomSelect } from 'pss-ui-library';
+ * 
+ * const options = [
+ *   { value: 'option1', label: 'Option 1' },
+ *   { value: 'option2', label: 'Option 2' }
+ * ];
+ * 
+ * <CustomSelect
+ *   label="Choose option"
+ *   options={options}
+ *   value={selected}
+ *   onChange={handleChange}
+ * />
+ * ```
+ */
 const meta = {
   title: 'Components/CustomSelect',
   component: CustomSelect,
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component: 'A customizable dropdown select component with single/multiple selection support. Includes validation states, helper text, and disabled options.',
+      },
+    },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -34,8 +68,7 @@ const meta = {
       description: 'Variant of the select',
     },
     multiple: {
-      control: 'boolean',
-      description: 'Whether multiple selection is allowed',
+      table: { disable: true },
     },
   },
   decorators: [
@@ -79,7 +112,14 @@ export const Default: Story = {
   args: {
     options: countryOptions,
     label: 'Country',
-    value: '',
+    defaultValue: '',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Default select dropdown with no initial value. Click to select an option.',
+      },
+    },
   },
 };
 
@@ -87,7 +127,14 @@ export const WithValue: Story = {
   args: {
     options: countryOptions,
     label: 'Country',
-    value: 'us',
+    defaultValue: 'us',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Select with a pre-selected value. Fully interactive.',
+      },
+    },
   },
 };
 
@@ -96,7 +143,14 @@ export const WithHelperText: Story = {
     options: countryOptions,
     label: 'Country',
     helperText: 'Select your country',
-    value: '',
+    defaultValue: '',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Select with helper text below for additional guidance or instructions.',
+      },
+    },
   },
 };
 
@@ -106,7 +160,7 @@ export const WithError: Story = {
     label: 'Country',
     error: true,
     helperText: 'This field is required',
-    value: '',
+    defaultValue: '',
   },
 };
 
@@ -114,7 +168,7 @@ export const Disabled: Story = {
   args: {
     options: countryOptions,
     label: 'Country',
-    value: 'us',
+    defaultValue: 'us',
     disabled: true,
   },
 };
@@ -123,7 +177,7 @@ export const WithDisabledOptions: Story = {
   args: {
     options: roleOptions,
     label: 'Role',
-    value: '',
+    defaultValue: '',
     helperText: 'Guest role is currently unavailable',
   },
 };
@@ -133,7 +187,7 @@ export const SmallSize: Story = {
     options: countryOptions,
     label: 'Country',
     size: 'small',
-    value: 'us',
+    defaultValue: 'us',
   },
 };
 
@@ -142,7 +196,7 @@ export const FilledVariant: Story = {
     options: countryOptions,
     label: 'Country',
     variant: 'filled',
-    value: 'uk',
+    defaultValue: 'uk',
   },
 };
 
@@ -151,7 +205,7 @@ export const StandardVariant: Story = {
     options: countryOptions,
     label: 'Country',
     variant: 'standard',
-    value: 'ca',
+    defaultValue: 'ca',
   },
 };
 
@@ -159,7 +213,7 @@ export const NumericValues: Story = {
   args: {
     options: priorityOptions,
     label: 'Priority',
-    value: 2,
+    defaultValue: 2,
   },
 };
 
@@ -169,17 +223,31 @@ export const Required: Story = {
     label: 'Country',
     required: true,
     helperText: 'This field is required',
-    value: '',
+    defaultValue: '',
   },
 };
 
 export const MultipleSelection: Story = {
-  args: {
-    options: countryOptions,
-    label: 'Countries',
-    multiple: true,
-    value: ['us', 'uk'],
-    helperText: 'You can select multiple countries',
+  render: () => {
+    const [value, setValue] = useState<string[]>(['us', 'uk']);
+
+    return (
+      <CustomSelect
+        options={countryOptions}
+        label="Countries"
+        multiple
+        value={value}
+        onChange={(e) => setValue(e.target.value as string[])}
+        helperText="You can select multiple countries"
+      />
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Select with multiple selection enabled. Value must be an array. Click to select/deselect multiple options.',
+      },
+    },
   },
 };
 
@@ -187,7 +255,7 @@ export const WithPlaceholder: Story = {
   args: {
     options: countryOptions,
     label: 'Country',
-    value: '',
+    defaultValue: '',
     displayEmpty: true,
     helperText: 'Please select a country',
   },
@@ -218,7 +286,7 @@ export const LongList: Story = {
       { value: 'bt', label: 'Bhutan' },
     ],
     label: 'Country',
-    value: 'au',
+    defaultValue: 'au',
     helperText: 'Scroll to see more options',
   },
 };

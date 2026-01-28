@@ -2,11 +2,37 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { CustomLinearProgress } from '../components/progress/Progress';
 import { Box, Typography, Stack } from '@mui/material';
 
+/**
+ * CustomLinearProgress displays loading or progress state in a horizontal bar format.
+ * Ideal for showing upload progress, loading states, or task completion.
+ * 
+ * ## Features
+ * - Variants: determinate, indeterminate, buffer, query
+ * - Multiple color options
+ * - Full width responsive design
+ * - Smooth animations
+ * 
+ * ## Usage
+ * ```tsx
+ * import { CustomLinearProgress } from 'pss-ui-library';
+ * 
+ * // Loading state
+ * <CustomLinearProgress color="primary" />
+ * 
+ * // Progress percentage
+ * <CustomLinearProgress variant="determinate" value={60} />
+ * ```
+ */
 const meta = {
   title: 'Components/Progress/LinearProgress',
   component: CustomLinearProgress,
   parameters: {
     layout: 'padded',
+    docs: {
+      description: {
+        component: 'A linear progress bar for showing loading states or progress percentages. Perfect for file uploads, page loading, and task completion.',
+      },
+    },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -43,11 +69,25 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {},
+  parameters: {
+    docs: {
+      description: {
+        story: 'Default indeterminate linear progress bar with primary color.',
+      },
+    },
+  },
 };
 
 export const Primary: Story = {
   args: {
     color: 'primary',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Linear progress with primary theme color. Most common for page loading.',
+      },
+    },
   },
 };
 
@@ -55,17 +95,38 @@ export const Secondary: Story = {
   args: {
     color: 'secondary',
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Linear progress with secondary color for alternative contexts.',
+      },
+    },
+  },
 };
 
 export const Success: Story = {
   args: {
     color: 'success',
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Success-colored progress bar. Great for successful upload or completion indicators.',
+      },
+    },
+  },
 };
 
 export const Error: Story = {
   args: {
     color: 'error',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Error-colored progress bar for operations with issues or warnings.',
+      },
+    },
   },
 };
 

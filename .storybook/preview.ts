@@ -14,6 +14,25 @@ const preview: Preview = {
        date: /Date$/i,
       },
     },
+    options: {
+      storySort: {
+        order: [
+          'Configure your project',
+          'Components',
+          [
+            'CustomButton',
+            'CustomStepper',
+            'CustomTable',
+            'CustomSelect',
+            'Progress',
+            ['CircularProgress', 'LinearProgress'],
+            'CustomTextBox', 
+            'CustomCheckbox',
+            'CustomRating',
+          ],
+        ],
+      },
+    },
   },
 };
 

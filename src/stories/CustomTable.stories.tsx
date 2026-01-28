@@ -4,11 +4,48 @@ import { Chip, Button, IconButton } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 
+/**
+ * CustomTable is a feature-rich data table component with sorting, pagination, search, and selection.
+ * Perfect for displaying large datasets with interactive features.
+ * 
+ * ## Features
+ * - Column sorting (ascending/descending)
+ * - Global search across all columns
+ * - Pagination with customizable rows per page
+ * - Row selection with checkboxes
+ * - Custom cell rendering
+ * - Sticky header support
+ * - Responsive design
+ * - Server-side mode support
+ * 
+ * ## Usage
+ * ```tsx
+ * import { CustomTable, type ColumnDef } from 'pss-ui-library';
+ * 
+ * const columns: ColumnDef[] = [
+ *   { id: 'name', label: 'Name', sortable: true },
+ *   { id: 'email', label: 'Email', sortable: true },
+ * ];
+ * 
+ * <CustomTable
+ *   data={data}
+ *   columns={columns}
+ *   enableSearch
+ *   enablePagination
+ *   enableSorting
+ * />
+ * ```
+ */
 const meta = {
   title: 'Components/CustomTable',
   component: CustomTable,
   parameters: {
     layout: 'padded',
+    docs: {
+      description: {
+        component: 'A powerful data table component with sorting, filtering, pagination, and row selection. Supports both client-side and server-side data handling.',
+      },
+    },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -219,8 +256,8 @@ export const AllFeatures: Story = {
     defaultRowsPerPage: 5,
     rowsPerPageOptions: [5, 10, 25],
     toolbarActions: (
-      <Button variant="contained" size="small">
-        Add User
+      <Button variant="contained" size="medium" sx={{ marginLeft: 2,top: 4 }}>
+        Add
       </Button>
     ),
     onSelectionChange: (selectedIds) => console.log('Selected:', selectedIds),

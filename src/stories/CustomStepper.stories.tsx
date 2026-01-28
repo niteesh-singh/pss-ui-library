@@ -1,11 +1,41 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { CustomStepper } from '../components/stepper/CustomStepper';
 
+/**
+ * CustomStepper displays progress through numbered steps in a process or workflow.
+ * Perfect for multi-step forms, checkout flows, or guided processes.
+ * 
+ * ## Features
+ * - Horizontal and vertical orientations
+ * - Active step highlighting
+ * - Optional steps support
+ * - Alternative label positioning
+ * - Accessible with step indicators
+ * 
+ * ## Usage
+ * ```tsx
+ * import { CustomStepper } from 'pss-ui-library';
+ * 
+ * const steps = [
+ *   { label: 'Select items' },
+ *   { label: 'Shipping info' },
+ *   { label: 'Payment' },
+ *   { label: 'Review' }
+ * ];
+ * 
+ * <CustomStepper steps={steps} activeStep={currentStep} />
+ * ```
+ */
 const meta = {
   title: 'Components/CustomStepper',
   component: CustomStepper,
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component: 'A stepper component for displaying progress through multi-step processes. Ideal for forms, wizards, and checkout flows.',
+      },
+    },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -39,12 +69,26 @@ export const Default: Story = {
     steps: defaultSteps,
     activeStep: 0,
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Stepper at the first step. Shows how the stepper looks at the beginning of a process.',
+      },
+    },
+  },
 };
 
 export const StepTwo: Story = {
   args: {
     steps: defaultSteps,
     activeStep: 1,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Stepper at the second step with previous step completed.',
+      },
+    },
   },
 };
 
@@ -53,12 +97,26 @@ export const StepThree: Story = {
     steps: defaultSteps,
     activeStep: 2,
   },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Stepper at the final step showing progression through all previous steps.',
+      },
+    },
+  },
 };
 
 export const Completed: Story = {
   args: {
     steps: defaultSteps,
     activeStep: 3,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'All steps completed. Active step is beyond the last step, showing completion state.',
+      },
+    },
   },
 };
 
@@ -70,6 +128,13 @@ export const WithOptionalStep: Story = {
       { label: 'Create an ad' },
     ],
     activeStep: 1,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Stepper with an optional step. Optional steps are marked with "Optional" label.',
+      },
+    },
   },
 };
 

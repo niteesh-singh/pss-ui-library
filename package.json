@@ -8,6 +8,14 @@
   "files": [
     "dist"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/niteesh-singh/pss-ui-library.git"
+  },
+  "homepage": "https://github.com/niteesh-singh/pss-ui-library",
+  "bugs": {
+    "url": "https://github.com/niteesh-singh/pss-ui-library/issues"
+  },
   "scripts": {
     "build": "rollup -c",
     "prepublishOnly": "npm run build",
@@ -45,6 +53,6 @@
     "button",
     "component-library"
   ],
-  "author": "Your Name",
+  "author": "Niteesh Singh <niteeshsingh5@gmail.com>",
   "license": "MIT"
 }

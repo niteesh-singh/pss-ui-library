@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { CustomRating } from '../components/rating/CustomRating';
 import { Box, Typography, Stack } from '@mui/material';
-import StarIcon from '@mui/icons-material/Star';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import React from 'react';
 

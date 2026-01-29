@@ -105,7 +105,7 @@ const sampleUsers: User[] = [
   { id: 12, name: 'Julia Roberts', email: 'julia@example.com', age: 34, status: 'active', role: 'Admin' },
 ];
 
-const basicColumns: ColumnDef<User>[] = [
+const basicColumns: ColumnDef<Record<string, any>>[] = [
   { id: 'id', label: 'ID', numeric: true, width: 80 },
   { id: 'name', label: 'Name', sortable: true },
   { id: 'email', label: 'Email', sortable: true },
@@ -113,8 +113,8 @@ const basicColumns: ColumnDef<User>[] = [
   { id: 'role', label: 'Role', sortable: true },
   { id: 'status', label: 'Status', sortable: true },
 ];
-
-const columnsWithCustomRender: ColumnDef<User>[] = [
+  
+const columnsWithCustomRender: ColumnDef<Record<string, any>>[] = [
   { id: 'id', label: 'ID', numeric: true, width: 80 },
   { id: 'name', label: 'Name', sortable: true },
   { id: 'email', label: 'Email', sortable: true },
@@ -134,7 +134,7 @@ const columnsWithCustomRender: ColumnDef<User>[] = [
   },
 ];
 
-const columnsWithActions: ColumnDef<User>[] = [
+const columnsWithActions: ColumnDef<Record<string, any>>[] = [
   { id: 'name', label: 'Name', sortable: true },
   { id: 'email', label: 'Email', sortable: true },
   { 

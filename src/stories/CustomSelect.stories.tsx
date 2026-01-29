@@ -228,6 +228,9 @@ export const Required: Story = {
 };
 
 export const MultipleSelection: Story = {
+  args: {
+    options: countryOptions,
+  },
   render: () => {
     const [value, setValue] = useState<string[]>(['us', 'uk']);
 
@@ -307,5 +310,8 @@ const InteractiveTemplate = () => {
 };
 
 export const Interactive: Story = {
+  args: {
+    options: countryOptions,
+  },
   render: InteractiveTemplate,
 };

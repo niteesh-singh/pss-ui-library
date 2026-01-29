@@ -94,10 +94,10 @@ const meta = {
 } satisfies Meta<typeof CustomTextBox>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof CustomTextBox>;
 
 export const Default: Story = {
-  args: {
+  args: { 
     label: 'Default Text Field',
     placeholder: 'Enter text...',
   },

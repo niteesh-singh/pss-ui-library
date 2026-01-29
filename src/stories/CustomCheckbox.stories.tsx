@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { CustomCheckbox } from '../components/checkbox/CustomCheckbox';
-import { Box, Stack, FormGroup, FormLabel, FormControl } from '@mui/material';
-import React from 'react';
+import { Box } from '@mui/material';
 
 /**
  * CustomCheckbox is a checkbox component for binary selections with optional labels.
